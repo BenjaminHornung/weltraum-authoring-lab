@@ -1,0 +1,27 @@
+{
+  "name": "weltraum-authoring-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated G03A browser authoring topology comparison with deterministic mock data.",
+  "scripts": {
+    "dev": "vite --port 4173",
+    "build": "vite build",
+    "preview": "node scripts/serve-dist.mjs",
+    "test": "vitest run",
+    "test:e2e": "npm run build && playwright test tests/e2e/authoring-lab.spec.js",
+    "evidence:g03a": "npm run build && playwright test tests/e2e/evidence.spec.js && node scripts/finalize-evidence.mjs",
+    "test:all": "npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "vite": "8.2.1",
+    "vitest": "4.1.10"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

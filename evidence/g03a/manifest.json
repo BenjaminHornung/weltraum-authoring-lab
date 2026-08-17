@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "g03a-evidence-manifest-v1",
+  "scope": "D-037 / G03A isolated visible authoring lab spike",
+  "basisRepository": "https://github.com/BenjaminHornung/weltraum-authoring-lab",
+  "basisSha": "45a3fc412d30ea66844846a2697b084d2365e970",
+  "sourceIdentity": "the enclosing Git commit; intentionally not self-hashed",
+  "fixture": {
+    "id": "g03a-hestia-outpost",
+    "version": "1.0.0",
+    "seed": "hestia-authoring-fixture-037",
+    "worldDigest": "fixture:6f4d2c7b"
+  },
+  "topologies": [
+    "developer",
+    "embedded",
+    "hybrid"
+  ],
+  "contracts": [
+    "StableId",
+    "Revision",
+    "CommandId",
+    "PreviewRevision",
+    "ValidationIssue",
+    "PreparedChangeSet",
+    "CommitReceipt"
+  ],
+  "toolchain": {
+    "three": "0.185.1",
+    "vite": "8.2.1",
+    "vitest": "4.1.10",
+    "playwright": "1.62.1"
+  },
+  "captureEnvironment": {
+    "browserEngine": "chromium",
+    "browserVersion": "149.0.7827.0",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "deviceScaleFactor": 1,
+    "colorScheme": "dark",
+    "warmupMs": 3000,
+    "settleMs": 600
+  },
+  "browserErrors": {
+    "developer": [],
+    "embedded": [],
+    "hybrid": []
+  },
+  "captures": [
+    {
+      "path": "evidence/g03a/01-separate-developer-app.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "77dbfd3c55c169cf08a6007fb4a1205de7d1d8405736f5499f31c7ebc1fbde78",
+      "bytes": 306248
+    },
+    {
+      "path": "evidence/g03a/02-embedded-runtime-workspace.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "6a790e083de26e217777c74a99edfa7333c039902169a6d9a1de38672c500e5d",
+      "bytes": 300719
+    },
+    {
+      "path": "evidence/g03a/03-hybrid-shell-preview.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "fdf3ce1acb738d964789e5661af564effc9076c1c3a968aa7437d962f7472e3c",
+      "bytes": 328208
+    },
+    {
+      "path": "evidence/g03a/04-side-by-side-comparison.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4aa74a0a204b05bfd8d20432edfc01c0acaf066c0404a93d6375fd730f086a3d",
+      "bytes": 433284
+    }
+  ],
+  "assertions": {
+    "performanceClaim": "NONE",
+    "productAuthority": "NONE",
+    "worldAuthority": "NONE",
+    "externalAssets": "NONE",
+    "ownerHumanVisualReview": "PENDING"
+  }
+}
