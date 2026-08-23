@@ -1,0 +1,13 @@
+{
+  "browserEngine": "chromium",
+  "browserVersion": "149.0.7827.0",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "deviceScaleFactor": 1,
+  "colorScheme": "dark",
+  "locale": "en-US",
+  "warmupMs": 3000,
+  "settleMs": 600
+}

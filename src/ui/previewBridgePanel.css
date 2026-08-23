@@ -1,0 +1,322 @@
+.topology-hybrid.prototype-frame {
+  grid-template-rows: 28px 72px 58px 170px minmax(0, 1fr) 32px;
+}
+
+.preview-bridge-panel {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 285px minmax(520px, 1fr) minmax(590px, 1.15fr);
+  gap: 1px;
+  border-bottom: 1px solid #755832;
+  background: #344850;
+}
+
+.preview-bridge-panel > * {
+  min-width: 0;
+  padding: 12px 14px;
+  background: #0b161a;
+}
+
+.bridge-authority-boundary {
+  border-left: 4px solid #e2a85c;
+  background:
+    linear-gradient(135deg, rgba(226, 168, 92, 0.14), transparent 62%),
+    #0c171b;
+}
+
+.bridge-kicker {
+  display: block;
+  color: #79919a;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.bridge-authority-boundary > strong {
+  display: block;
+  margin-top: 8px;
+  color: #f0d5ad;
+  font: 500 14px Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.bridge-authority-boundary > p {
+  margin: 5px 0 10px;
+  color: #b17c55;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.bridge-state-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.bridge-state,
+.bridge-freeze-state {
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid #3b5159;
+  border-radius: 2px;
+  color: #aab9bc;
+  background: #101f24;
+  font: 800 8px "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bridge-state::before {
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  content: "";
+  border-radius: 50%;
+  background: #758990;
+}
+
+.bridge-state.state-ready {
+  border-color: #3f7654;
+  color: #9ed2af;
+}
+
+.bridge-state.state-ready::before {
+  background: #66b483;
+  box-shadow: 0 0 7px rgba(102, 180, 131, 0.65);
+}
+
+.bridge-state.state-stale,
+.bridge-state.state-degraded {
+  border-color: #816039;
+  color: #e6bc7d;
+}
+
+.bridge-state.state-stale::before,
+.bridge-state.state-degraded::before {
+  background: #e2a85c;
+}
+
+.bridge-state.state-invalid {
+  border-color: #7c443e;
+  color: #e6a29a;
+}
+
+.bridge-state.state-invalid::before {
+  background: #d97167;
+}
+
+.bridge-freeze-state {
+  color: #71858c;
+}
+
+.bridge-freeze-state.is-frozen {
+  border-color: #84503f;
+  color: #e3a08a;
+  background: #261b19;
+}
+
+.bridge-projection-summary {
+  min-height: 29px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-left: 2px solid #4b7585;
+  color: #80969d;
+  background: #081216;
+  font-size: 8px;
+}
+
+.bridge-projection-summary code {
+  margin-left: auto;
+  color: #c3a06e;
+  font-size: 8px;
+}
+
+.bridge-empty-projection {
+  color: #61757c;
+}
+
+.bridge-contract-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.bridge-contract-facts > div {
+  min-width: 0;
+  padding: 5px 7px;
+  border: 1px solid #283c43;
+  background: #091317;
+}
+
+.bridge-contract-facts .bridge-wide-fact {
+  grid-column: span 2;
+}
+
+.bridge-contract-facts dt,
+.bridge-contract-facts dd {
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bridge-contract-facts dt {
+  color: #5f747b;
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.bridge-contract-facts dd {
+  margin-top: 3px;
+  color: #b3c1c3;
+  font: 700 8px "SFMono-Regular", Consolas, monospace;
+}
+
+.bridge-contract-facts dd code {
+  color: #9bb3ba;
+}
+
+.bridge-contract-facts .bridge-reason {
+  border-color: #614837;
+  background: #151613;
+}
+
+.bridge-reason dd code {
+  color: #dfb578;
+}
+
+.bridge-controls {
+  display: grid;
+  grid-template-rows: 47px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.bridge-capabilities ul {
+  display: flex;
+  gap: 5px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bridge-capabilities li {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border: 1px solid #543b35;
+  color: #c9857b;
+  background: #1b1515;
+}
+
+.bridge-capabilities li.is-available {
+  border-color: #345d45;
+  color: #82c399;
+  background: #101b16;
+}
+
+.bridge-capabilities li code {
+  overflow: hidden;
+  color: inherit;
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bridge-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.bridge-actions button {
+  min-width: 0;
+  min-height: 31px;
+  padding: 4px 6px;
+  border: 1px solid #3a5058;
+  border-radius: 2px;
+  color: #96a9ae;
+  background: #0c181d;
+  font-size: 8px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.bridge-actions button:hover:not(:disabled),
+.bridge-actions button:focus-visible {
+  border-color: #9b733f;
+  color: #efd09e;
+  background: #211b13;
+}
+
+.bridge-actions button:disabled {
+  opacity: 0.32;
+}
+
+.runtime-preview-projection {
+  position: absolute;
+  right: 14px;
+  top: 41px;
+  z-index: 4;
+  display: none;
+  min-width: 190px;
+  padding: 7px 9px;
+  border: 1px solid #476e7c;
+  border-left: 3px solid #e2a85c;
+  color: #8fa8af;
+  background: rgba(6, 15, 19, 0.86);
+  pointer-events: none;
+  backdrop-filter: blur(5px);
+}
+
+.topology-hybrid .runtime-preview-projection {
+  display: block;
+}
+
+.runtime-preview-projection strong,
+.runtime-preview-projection code,
+.runtime-preview-projection span {
+  display: block;
+}
+
+.runtime-preview-projection strong {
+  color: #e7c99b;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.runtime-preview-projection code,
+.runtime-preview-projection span {
+  margin-top: 4px;
+  font-size: 8px;
+}
+
+.runtime-preview-projection.is-frozen {
+  border-color: #874e42;
+  color: #d59688;
+}
+
+@media (max-width: 1540px) {
+  .preview-bridge-panel {
+    grid-template-columns: 260px minmax(450px, 0.95fr) minmax(500px, 1.05fr);
+  }
+
+  .bridge-contract-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bridge-contract-facts .bridge-wide-fact {
+    grid-column: span 1;
+  }
+}

@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Isolated G03A browser authoring topology comparison with deterministic mock data.",
+  "description": "Isolated G03A topology comparison and G03B read-only Preview Bridge spike.",
   "scripts": {
     "dev": "vite --port 4173",
     "build": "vite build",
     "preview": "node scripts/serve-dist.mjs",
     "test": "vitest run",
-    "test:e2e": "npm run build && playwright test tests/e2e/authoring-lab.spec.js",
+    "test:e2e": "npm run build && playwright test tests/e2e/authoring-lab.spec.js tests/e2e/preview-bridge.spec.js",
     "evidence:g03a": "npm run build && playwright test tests/e2e/evidence.spec.js && node scripts/finalize-evidence.mjs",
+    "evidence:g03b": "npm run build && playwright test tests/e2e/g03b-evidence.spec.js && node scripts/finalize-g03b-evidence.mjs",
     "test:all": "npm test && npm run test:e2e"
   },
   "dependencies": {

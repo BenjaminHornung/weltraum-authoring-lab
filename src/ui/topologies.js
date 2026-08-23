@@ -30,10 +30,10 @@ export const TOPOLOGIES = Object.freeze({
     shortLabel: "Hybrid",
     eyebrow: "Versioned preview bridge boundary",
     route: "/?topology=hybrid",
-    channel: "Mock MessageChannel v0",
+    channel: "Read-only Preview Bridge v1",
     coupling: "EXPLICIT BRIDGE",
     contextTitle: "DEVELOPER SHELL ↔ RUNTIME PREVIEW",
-    contextDetail: "Separate authoring lifecycle · embedded context · mocked revision bridge",
+    contextDetail: "Separate authoring lifecycle · local Runtime mock · explicit revision adoption",
   }),
 });
 

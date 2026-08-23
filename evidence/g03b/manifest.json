@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "g03b-evidence-manifest-v1",
+  "scope": "G03B isolated versioned read-only Preview Bridge spike",
+  "basisRepository": "https://github.com/BenjaminHornung/weltraum-authoring-lab",
+  "basisSha": "b220c614d169055db93b8fd8fe266935fb96ab32",
+  "sourceIdentity": "the enclosing Git commit; intentionally not self-hashed",
+  "topology": "hybrid",
+  "contract": {
+    "contractId": "hestia.read-only-preview-bridge",
+    "contractVersion": "1.0.0",
+    "runtimeSessionEpochs": [
+      "runtime-epoch-0001",
+      "runtime-epoch-0002"
+    ],
+    "sourceBinding": {
+      "fixtureId": "g03a-hestia-outpost",
+      "fixtureVersion": "1.0.0",
+      "rootStableId": "scene:hestia-outpost"
+    },
+    "sourceRevision": 12,
+    "requiredCapabilities": [
+      "ordered-preview-revisions.v1",
+      "preview.read.v1",
+      "source-binding.v1"
+    ]
+  },
+  "toolchain": {
+    "three": "0.185.1",
+    "vite": "8.2.1",
+    "vitest": "4.1.10",
+    "playwright": "1.62.1"
+  },
+  "captureEnvironment": {
+    "browserEngine": "chromium",
+    "browserVersion": "149.0.7827.0",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "deviceScaleFactor": 1,
+    "colorScheme": "dark",
+    "locale": "en-US",
+    "warmupMs": 3000,
+    "settleMs": 600
+  },
+  "browserErrors": {
+    "connected-ready": [],
+    "stale-revision-rejected": [],
+    "disconnected-frozen-preview": [],
+    "runtime-restart-new-epoch": []
+  },
+  "externalRequests": {
+    "connected-ready": [],
+    "stale-revision-rejected": [],
+    "disconnected-frozen-preview": [],
+    "runtime-restart-new-epoch": []
+  },
+  "captures": [
+    {
+      "state": "connected-ready",
+      "path": "evidence/g03b/01-connected-ready.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e7d201849fc835ed44e68d733ee839b901afe6148f41d920c172ad111b346823",
+      "bytes": 363302
+    },
+    {
+      "state": "stale-revision-rejected",
+      "path": "evidence/g03b/02-stale-revision-rejected.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "8ebb63e1fe36f4038593786ccdde80febd57f8248c271d8282df4bc0b7b56e41",
+      "bytes": 364852
+    },
+    {
+      "state": "disconnected-frozen-preview",
+      "path": "evidence/g03b/03-disconnected-frozen-preview.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "e114175e4c541d188a97b78830d3747e4ffa7593cb4faa5b7087953144045d4a",
+      "bytes": 363629
+    },
+    {
+      "state": "runtime-restart-new-epoch",
+      "path": "evidence/g03b/04-runtime-restart-new-epoch.png",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "75961e163006a53da8c0ee12843db3697abc25e14503743c0e0403190bdbe6c5",
+      "bytes": 362445
+    }
+  ],
+  "assertions": {
+    "performanceClaim": "NONE",
+    "productAuthority": "NONE",
+    "worldAuthority": "NONE",
+    "runtimeMutation": "NONE",
+    "productNetwork": "NONE",
+    "automaticReconnect": "NONE",
+    "ownerHumanVisualReview": "PENDING"
+  }
+}

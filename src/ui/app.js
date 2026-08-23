@@ -5,7 +5,12 @@ import {
   STAMP_FIXTURES,
 } from "../domain/fixture.js";
 import { MockAuthoringSession } from "../domain/mockAuthoringSession.js";
+import { PreviewBridgeHarness } from "../domain/mockPreviewBridge.js";
 import { createViewport } from "../render/viewport.js";
+import {
+  bindPreviewBridgePanel,
+  renderPreviewBridgePanel,
+} from "./previewBridgePanel.js";
 import { TOPOLOGIES, resolveTopology } from "./topologies.js";
 
 function formatNumber(value) {
@@ -250,19 +255,20 @@ function renderContractChips() {
 }
 
 function shellTemplate(topology, invalid) {
+  const isHybrid = topology.id === "hybrid";
   return `
     <div class="prototype-frame topology-${topology.id}" data-topology="${topology.id}">
       <div class="authority-ribbon" aria-label="Prototype authority warnings">
         <strong>ISOLATED PROTOTYPE</strong>
         <span>NO PRODUCT AUTHORITY</span>
         <span>MOCK DATA</span>
-        <small>G03A · D-037 ACCEPTED SCOPE</small>
+        <small>${isHybrid ? "G03B · READ-ONLY PREVIEW BRIDGE SPIKE" : "G03A · D-037 ACCEPTED SCOPE"}</small>
       </div>
       <header class="app-header">
         <div class="brand-lockup">
           <span class="brand-mark"><i></i><i></i><i></i></span>
           <div><small>HESTIA TOOLING STUDY</small><h1>Authoring Lab</h1></div>
-          <span class="version-chip">V0</span>
+          <span class="version-chip">${isHybrid ? "V1" : "V0"}</span>
         </div>
         <nav class="topology-tabs" aria-label="Editor topology">${topologyTabs(topology.id)}</nav>
         <div class="header-status">
@@ -283,6 +289,16 @@ function shellTemplate(topology, invalid) {
           <div><dt>Coupling signal</dt><dd>${topology.coupling}</dd></div>
         </dl>
       </section>
+      ${
+        isHybrid
+          ? `<section
+              class="preview-bridge-panel"
+              data-preview-bridge-panel
+              data-testid="bridge-panel"
+              aria-label="Versioned read-only Preview Bridge"
+            ></section>`
+          : ""
+      }
       <main class="editor-grid">
         <aside class="left-rail">
           <section class="panel hierarchy-panel" data-panel="hierarchy"></section>
@@ -315,7 +331,16 @@ function shellTemplate(topology, invalid) {
               <span>Y UP</span>
               <span>MOCK SCENE</span>
             </div>
-            <div class="bridge-rail" aria-hidden="true"><span>MOCK PREVIEW BRIDGE</span><i></i></div>
+            <div class="bridge-rail" aria-hidden="true"><span>${isHybrid ? "READ-ONLY PREVIEW BRIDGE V1" : "MOCK PREVIEW BRIDGE"}</span><i></i></div>
+            ${
+              isHybrid
+                ? `<div class="runtime-preview-projection" data-runtime-preview-projection>
+                    <strong data-runtime-preview-title>NO ACCEPTED PREVIEW</strong>
+                    <code data-runtime-preview-focus>UNBOUND</code>
+                    <span data-runtime-preview-binding>READ ONLY · SOURCE r12</span>
+                  </div>`
+                : ""
+            }
           </div>
         </section>
         <section class="panel history-panel" data-panel="history"></section>
@@ -337,6 +362,7 @@ function shellTemplate(topology, invalid) {
 export function mountAuthoringLab(root) {
   const { topology, invalid } = resolveTopology(window.location.search);
   const session = new MockAuthoringSession();
+  const previewBridge = topology.id === "hybrid" ? new PreviewBridgeHarness() : null;
   root.innerHTML = shellTemplate(topology, invalid);
   const canvas = root.querySelector("[data-viewport-canvas]");
   const viewport = createViewport({
@@ -417,6 +443,27 @@ export function mountAuthoringLab(root) {
     });
   }
 
+  function refreshPreviewBridge() {
+    if (!previewBridge) return;
+    const panel = root.querySelector("[data-preview-bridge-panel]");
+    panel.innerHTML = renderPreviewBridgePanel(previewBridge);
+    bindPreviewBridgePanel(panel, previewBridge, refreshPreviewBridge);
+
+    const state = previewBridge.getState();
+    root.dataset.previewBridgeState = state.connectionState;
+    const projection = root.querySelector("[data-runtime-preview-projection]");
+    const accepted = state.lastAcceptedPreview?.preview;
+    projection.classList.toggle("is-frozen", state.frozenPreview);
+    root.querySelector("[data-runtime-preview-title]").textContent = accepted
+      ? `ACCEPTED RUNTIME PREVIEW p${state.lastAcceptedPreviewRevision}`
+      : "NO ACCEPTED RUNTIME PREVIEW";
+    root.querySelector("[data-runtime-preview-focus]").textContent = accepted
+      ? accepted.focusStableId
+      : state.staleOrRejectReason;
+    root.querySelector("[data-runtime-preview-binding]").textContent =
+      `${state.runtimeSessionEpoch} · SOURCE r${state.sourceRevision} · READ ONLY`;
+  }
+
   function refresh() {
     root.querySelector('[data-panel="hierarchy"]').innerHTML = renderHierarchy(session);
     root.querySelector('[data-panel="assets"]').innerHTML = renderAssets();
@@ -436,6 +483,7 @@ export function mountAuthoringLab(root) {
       viewport.updateEntity(entity.stableId, entity.position);
     }
     bindPanelEvents();
+    refreshPreviewBridge();
     root.dataset.appReady = "true";
   }
 
